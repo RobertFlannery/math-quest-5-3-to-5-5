@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2b1a63">
+<meta name="robots" content="noindex">
+<title>Math Quest: Modules 5.3–5.5 Practice</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:ui-rounded,"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:#fff;
+ background:radial-gradient(circle at 20% 0%,#7b3ff2 0,#2b1a63 55%,#150b3a 100%) fixed;
+ -webkit-user-select:none;user-select:none;touch-action:manipulation;overflow-x:hidden}
+#app{max-width:560px;margin:0 auto;min-height:100%;padding:12px 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.card{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:22px;padding:18px;backdrop-filter:blur(4px)}
+.big{display:block;width:100%;min-height:58px;border-radius:18px;font-weight:800;font-size:1.2rem;padding:12px 16px;
+ background:linear-gradient(180deg,#ffd43b,#ff9f1c);color:#3b1d00;box-shadow:0 6px 0 #b86a00;transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(5px);box-shadow:0 1px 0 #b86a00}
+.big.green{background:linear-gradient(180deg,#5eea8b,#16c25a);color:#05361a;box-shadow:0 6px 0 #0d8a3e}
+.big.green:active{box-shadow:0 1px 0 #0d8a3e}
+.big.purple{background:linear-gradient(180deg,#b79cff,#7b5cff);color:#fff;box-shadow:0 6px 0 #4a30c0}
+.big.purple:active{box-shadow:0 1px 0 #4a30c0}
+.title{font-size:2.1rem;line-height:1.1;font-weight:900;text-align:center;margin:10px 0 6px;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{text-align:center;opacity:.9;margin:0 0 14px;font-size:1.05rem}
+.hero{font-size:4.2rem;text-align:center;margin:8px 0 0;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.lvl{display:flex;gap:10px;align-items:center;margin:10px 0;padding:12px 14px;border-radius:18px;background:rgba(255,255,255,.1)}
+.lvl b{display:block;font-size:1.05rem}.lvl span.e{font-size:2rem}
+.lvl small{opacity:.85}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-weight:800}
+.chip{padding:4px 12px;border-radius:99px;font-size:.95rem;color:#1b0b3b;font-weight:900}
+.spacer{flex:1}
+.streak{font-size:1rem}
+.bar{height:14px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden;margin-bottom:12px}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,#ffd43b,#ff5ea8);border-radius:99px;transition:width .35s}
+.q{font-size:1.28rem;line-height:1.5;font-weight:700}
+.q small{font-weight:500;opacity:.85;font-size:.95rem}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .12em;line-height:1.15;font-size:.9em}
+.fr>i{font-style:normal;padding:0 .2em}
+.fr>i:first-child{border-bottom:2px solid currentColor}
+.fr .fr{font-size:.9em}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{width:100%;min-height:60px;text-align:left;padding:12px 16px;border-radius:16px;font-size:1.15rem;font-weight:700;
+ background:#fff;color:#2b1a63;box-shadow:0 5px 0 #b9a8f0;display:flex;align-items:center;gap:12px;transition:transform .08s}
+.opt:active{transform:translateY(4px);box-shadow:0 1px 0 #b9a8f0}
+.opt .l{flex:none;width:34px;height:34px;border-radius:50%;background:#7b5cff;color:#fff;display:grid;place-items:center;font-weight:900}
+.opt.ok{background:#b9f6ca;box-shadow:0 5px 0 #29a354}.opt.ok .l{background:#16c25a}
+.opt.bad{background:#ffc9c9;box-shadow:0 5px 0 #d44}.opt.bad .l{background:#e53935}
+.opt[disabled]{pointer-events:none}
+.disp{margin-top:14px;min-height:64px;border-radius:16px;background:#fff;color:#2b1a63;font-size:2rem;font-weight:900;
+ display:flex;align-items:center;justify-content:center;letter-spacing:1px;padding:8px;box-shadow:inset 0 3px 0 #ddd3ff}
+.disp.ph{color:#a595d6;font-size:1.2rem;font-weight:700}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.k{min-height:56px;border-radius:14px;font-size:1.5rem;font-weight:900;background:#ffffff;color:#2b1a63;box-shadow:0 4px 0 #b9a8f0}
+.k:active{transform:translateY(3px);box-shadow:0 1px 0 #b9a8f0}
+.k.fn{background:#ffe3a6;box-shadow:0 4px 0 #d9a23a}
+.k.go{grid-column:span 2;background:linear-gradient(180deg,#5eea8b,#16c25a);color:#05361a;box-shadow:0 4px 0 #0d8a3e;font-size:1.25rem}
+.k[disabled]{opacity:.5;pointer-events:none}
+.fb{margin-top:14px;border-radius:20px;padding:14px 16px;font-size:1.08rem;line-height:1.45;animation:pop .25s}
+.fb.ok{background:#16c25a;color:#04301a}.fb.bad{background:#ffb3a7;color:#4a0a00}
+.fb h3{margin:0 0 4px;font-size:1.35rem}
+.fb .tip{margin-top:8px;padding-top:8px;border-top:2px dashed rgba(0,0,0,.2);font-size:.98rem}
+.fb .fr{font-size:.95em}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.rank{font-size:1.7rem;font-weight:900;text-align:center;margin:4px 0}
+.score{font-size:4rem;font-weight:900;text-align:center;line-height:1}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.row .nm{flex:none;width:92px;font-weight:800;font-size:.95rem}
+.row .bar{flex:1;margin:0;height:16px}
+.row .n{flex:none;width:44px;text-align:right;font-weight:900}
+.tipbox{margin-top:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.18);font-size:1.02rem;line-height:1.45}
+.stack{display:grid;gap:12px;margin-top:14px}
+.foot{margin-top:auto;padding-top:16px;text-align:center;font-size:.8rem;opacity:.7}
+.conf{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;animation:fall linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@media (max-height:640px){.hero{font-size:3rem}.title{font-size:1.7rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const DATA = {"lessons": [{"id": "5.3", "name": "Multiply & Divide Rational Numbers", "emoji": "✖️", "color": "#ff8a1f", "topic": "Understand and compute products and quotients of rational numbers (sign rules, long strings of factors, fractions & decimals)", "tip": "Same signs make a positive, different signs make a negative — and with lots of factors, count the negatives: even = positive, odd = negative."}, {"id": "5.4", "name": "Rational Numbers as Decimals", "emoji": "🔢", "color": "#14b8a6", "topic": "Write rational numbers as decimals (long division, terminating vs. repeating, equivalent forms of −a/b)", "tip": "A fraction bar means divide (top ÷ bottom), and the answer either stops or repeats forever. One negative sign makes the whole fraction negative, wherever it sits."}, {"id": "5.5", "name": "Multiply & Divide in Context", "emoji": "🚀", "color": "#ec4899", "topic": "Multiply and divide rational numbers to solve real-world problems (rates, change in elevation/temperature/money, dividing fractions)", "tip": "Change = amount per step × number of steps, and New = Start + Change. Dividing by a fraction? Flip it and multiply!"}], "questions": [{"lesson": 0, "kind": "mc", "fixed": true, "expr": "sign((-47)*(-312))", "q": "No solving needed! Is the product <b>(−47) × (−312)<\/b> positive or negative?", "opts": ["Positive", "Negative"], "correct": 0, "why": "Both numbers are negative. Same signs make a <b>positive<\/b>.", "target": "positive"}, {"lesson": 0, "kind": "mc", "fixed": true, "expr": "sign(-2450/35)", "q": "No solving needed! Is the quotient <b>−2,450 ÷ 35<\/b> positive or negative?", "opts": ["Positive", "Negative"], "correct": 1, "why": "One number is negative and one is positive. Different signs make a <b>negative<\/b>.", "target": "negative"}, {"lesson": 0, "kind": "mc", "expr": "negcount", "facs": [-2, 5, -3, -1, 4, -6, -2], "q": "How many negative factors are in <b>(−2)(5)(−3)(−1)(4)(−6)(−2)<\/b>, and what is the sign of the product?", "opts": ["5 negatives, so the product is positive", "5 negatives, so the product is negative", "4 negatives, so the product is positive", "6 negatives, so the product is negative"], "correct": 1, "why": "Count the −'s: there are <b>5<\/b> negatives. An odd number of negatives makes the product <b>negative<\/b> (an even number makes it positive).", "target": "5|negative"}, {"lesson": 0, "kind": "num", "expr": "(-6)*(-5)*2*(-3)", "ans": "-180", "q": "Find the product: <b>(−6)(−5)(2)(−3)<\/b>", "why": "Go step by step: (−6)(−5) = 30, then 30 × 2 = 60, then 60 × (−3) = <b>−180<\/b>. Three negatives (odd) means a negative answer."}, {"lesson": 0, "kind": "num", "expr": "(-1260)/(-18)", "ans": "70", "q": "Divide: <b>−1,260 ÷ (−18)<\/b>", "why": "1,260 ÷ 18 = 70. Both numbers are negative, so the answer is <b>positive 70<\/b>."}, {"lesson": 0, "kind": "num", "expr": "(-0.4)*25*(-0.5)", "ans": "5", "q": "Multiply the decimals: <b>(−0.4)(25)(−0.5)<\/b>", "why": "(−0.4)(25) = −10. Then (−10)(−0.5) = <b>5<\/b>. Two negatives (even) means positive."}, {"lesson": 0, "kind": "num", "expr": "(-3/4)*(8/9)*(-1/2)", "ans": "1/3", "q": "Multiply the fractions: <b>(−<span class=\"fr\"><i>3<\/i><i>4<\/i><\/span>)(<span class=\"fr\"><i>8<\/i><i>9<\/i><\/span>)(−<span class=\"fr\"><i>1<\/i><i>2<\/i><\/span>)<\/b><br><small>Type a fraction like 2/5<\/small>", "why": "(−3/4)(8/9) = −24/36 = −2/3. Then (−2/3)(−1/2) = 2/6 = <b>1/3<\/b>. Two negatives, so it's positive."}, {"lesson": 0, "kind": "num", "expr": "(-7/8)/(-7/4)", "ans": "1/2", "q": "Divide: <b>−<span class=\"fr\"><i>7<\/i><i>8<\/i><\/span> ÷ (−<span class=\"fr\"><i>7<\/i><i>4<\/i><\/span>)<\/b><br><small>Type a fraction like 3/5<\/small>", "why": "Flip the second fraction and multiply: (−7/8) × (−4/7) = 28/56 = <b>1/2<\/b>. Same signs, so it's positive."}, {"lesson": 1, "kind": "num", "expr": "7/8", "ans": "7/8", "q": "Write <span class=\"fr\"><i>7<\/i><i>8<\/i><\/span> as a decimal.", "why": "Fraction bar = divide! 7 ÷ 8 = <b>0.875<\/b>. The decimal stops, so it's a terminating decimal."}, {"lesson": 1, "kind": "num", "expr": "6+3/8", "ans": "51/8", "q": "Write the mixed number <b>6<span class=\"fr\"><i>3<\/i><i>8<\/i><\/span><\/b> as a decimal.", "why": "Keep the 6 and change only the fraction: 3 ÷ 8 = 0.375. So the answer is <b>6.375<\/b>."}, {"lesson": 1, "kind": "mc", "expr": "terminating", "cands": ["4/9", "5/6", "3/20", "2/7"], "q": "Which fraction is a <b>terminating<\/b> decimal (the decimal stops)?", "opts": ["<span class=\"fr\"><i>4<\/i><i>9<\/i><\/span>", "<span class=\"fr\"><i>5<\/i><i>6<\/i><\/span>", "<span class=\"fr\"><i>3<\/i><i>20<\/i><\/span>", "<span class=\"fr\"><i>2<\/i><i>7<\/i><\/span>"], "correct": 2, "why": "3 ÷ 20 = <b>0.15<\/b> — it stops! The others never stop: 4/9 = 0.444…, 5/6 = 0.8333…, 2/7 = 0.285714… (they repeat).", "target": "3/20"}, {"lesson": 1, "kind": "mc", "expr": "repeat", "val": "7/11", "q": "What is <b><span class=\"fr\"><i>7<\/i><i>11<\/i><\/span><\/b> as a decimal?", "opts": ["0.6363… (the 63 repeats)", "0.64 (it stops)", "0.7", "1.5714… (from 11 ÷ 7)"], "correct": 0, "why": "Divide the TOP by the BOTTOM: 7 ÷ 11 = 0.636363… and the 63 repeats forever. (11 ÷ 7 is the flipped, wrong way.)", "target": "7/11"}, {"lesson": 1, "kind": "mc", "expr": "equiv", "val": "-3/7", "q": "Which one is <b>NOT<\/b> equal to −(<span class=\"fr\"><i>3<\/i><i>7<\/i><\/span>)?", "opts": ["<span class=\"fr\"><i>−3<\/i><i>7<\/i><\/span>", "<span class=\"fr\"><i>3<\/i><i>−7<\/i><\/span>", "<span class=\"fr\"><i>−3<\/i><i>−7<\/i><\/span>", "−3 ÷ 7"], "correct": 2, "why": "Only ONE negative sign makes a fraction negative. −3/−7 has two negatives that cancel out, so it equals <b>positive<\/b> 3/7.", "target": "-3/7"}, {"lesson": 1, "kind": "num", "expr": "(-51)/6", "ans": "-17/2", "q": "Write <span class=\"fr\"><i>−51<\/i><i>6<\/i><\/span> as a decimal.", "why": "51 ÷ 6 = 8.5, and the signs are different, so it's negative: <b>−8.5<\/b>."}, {"lesson": 1, "kind": "num", "expr": "(7/8)*16", "ans": "14", "q": "Cheese costs <b>$16 per pound<\/b>. Maya buys <span class=\"fr\"><i>7<\/i><i>8<\/i><\/span> of a pound. How many dollars does she pay?<br><small>Hint: change 7/8 to a decimal first.<\/small>", "why": "7/8 = 0.875, and 0.875 × 16 = <b>14<\/b>. She pays $14."}, {"lesson": 1, "kind": "mc", "expr": "rational", "val": "-9", "q": "Is the integer <b>−9<\/b> a rational number?", "opts": ["Yes — because −9 = <span class=\"fr\"><i>−9<\/i><i>1<\/i><\/span>", "No — only fractions are rational", "No — negative numbers can't be rational", "Only if you write it with a decimal point"], "correct": 0, "why": "A rational number is any number you can write as a fraction of two integers (bottom not zero). −9 = −9/1, so yes! <b>All integers are rational.<\/b>", "target": "-9"}, {"lesson": 2, "kind": "num", "expr": "740+6*(-3.5)", "ans": "719", "q": "A hot-air balloon is at <b>740 meters<\/b>. It sinks <b>3.5 meters every second<\/b> for <b>6 seconds<\/b>. What is its new altitude (meters)?", "why": "Change = 6 × (−3.5) = −21 meters. New altitude = 740 + (−21) = <b>719<\/b> meters."}, {"lesson": 2, "kind": "num", "expr": "(-90)/(9/2)", "ans": "-20", "q": "A diver swims from the surface down to −90 feet in <b>4<span class=\"fr\"><i>1<\/i><i>2<\/i><\/span> minutes<\/b> at a steady speed. What is her change in elevation each minute (feet)?", "why": "−90 ÷ 4½ = −90 ÷ <span class=\"fr\"><i>9<\/i><i>2<\/i><\/span> = −90 × <span class=\"fr\"><i>2<\/i><i>9<\/i><\/span> = <b>−20<\/b> feet per minute."}, {"lesson": 2, "kind": "num", "expr": "120*(-1/80)", "ans": "-3/2", "q": "A submarine dives <b><span class=\"fr\"><i>1<\/i><i>80<\/i><\/span> mile<\/b> every minute for <b>2 hours<\/b>. What is its change in elevation (miles)?<br><small>Hint: 2 hours = 120 minutes. Fraction or decimal is fine.<\/small>", "why": "120 × (−1/80) = −120/80 = −3/2 = <b>−1.5<\/b> miles (it went DOWN, so negative)."}, {"lesson": 2, "kind": "mc", "expr": "3.5*(-1.4)", "val": "-4.9", "q": "The temperature fell <b>1.4°F every hour<\/b> for <b>3.5 hours<\/b>. Which expression gives the overall change in temperature?", "opts": ["3.5 × (−1.4)", "3.5 ÷ (−1.4)", "3.5 − (−1.4)", "3.5 + 1.4"], "correct": 0, "why": "Change = (change per hour) × (number of hours) = 3.5 × (−1.4) = −4.9°F. Dividing, adding or subtracting would answer a different question.", "target": "-4.9"}, {"lesson": 2, "kind": "num", "expr": "(9/2)/(3/4)", "ans": "6", "q": "Chen has <b>4<span class=\"fr\"><i>1<\/i><i>2<\/i><\/span> cups<\/b> of blueberries. Each container holds <b><span class=\"fr\"><i>3<\/i><i>4<\/i><\/span> cup<\/b>. How many containers can he fill?", "why": "4½ ÷ ¾ = <span class=\"fr\"><i>9<\/i><i>2<\/i><\/span> × <span class=\"fr\"><i>4<\/i><i>3<\/i><\/span> = 36/6 = <b>6<\/b> containers."}, {"lesson": 2, "kind": "num", "expr": "6*(-12.25)", "ans": "-147/2", "q": "Coach Park writes a check for <b>$12.25<\/b> to each of <b>6<\/b> players. What is the total change in her checking balance (dollars)?", "why": "Checks take money OUT, so each is −12.25. 6 × (−12.25) = <b>−73.5<\/b> (that's −$73.50)."}, {"lesson": 2, "kind": "num", "expr": "(-3/4)/(9/8)", "ans": "-2/3", "q": "Find the quotient: <b><span class=\"fr\"><i>−<span class=\"fr\"><i>3<\/i><i>4<\/i><\/span><\/i><i><span class=\"fr\"><i>9<\/i><i>8<\/i><\/span><\/i><\/span><\/b><br><small>(The big fraction bar means divide. Type a fraction like −1/4)<\/small>", "why": "Top ÷ bottom: (−3/4) ÷ (9/8) = (−3/4) × (8/9) = −24/36 = <b>−2/3<\/b>."}, {"lesson": 2, "kind": "mc", "expr": "(-2/3)*(9/5)", "val": "-6/5", "q": "Which expression is equal to <b><span class=\"fr\"><i>−<span class=\"fr\"><i>2<\/i><i>3<\/i><\/span><\/i><i><span class=\"fr\"><i>5<\/i><i>9<\/i><\/span><\/i><\/span><\/b>?", "opts": ["−<span class=\"fr\"><i>2<\/i><i>3<\/i><\/span> × <span class=\"fr\"><i>5<\/i><i>9<\/i><\/span>", "−<span class=\"fr\"><i>2<\/i><i>3<\/i><\/span> × <span class=\"fr\"><i>9<\/i><i>5<\/i><\/span>", "−<span class=\"fr\"><i>3<\/i><i>2<\/i><\/span> × <span class=\"fr\"><i>5<\/i><i>9<\/i><\/span>", "−<span class=\"fr\"><i>2<\/i><i>3<\/i><\/span> ÷ <span class=\"fr\"><i>9<\/i><i>5<\/i><\/span>"], "correct": 1, "why": "Dividing by 5/9 is the same as multiplying by its flip, 9/5. So −2/3 ÷ 5/9 = −2/3 × 9/5 = −6/5.", "target": "-6/5"}]};
+const L = DATA.lessons, ALL = DATA.questions;
+const app = document.getElementById('app');
+const $ = (h) => { const t = document.createElement('div'); t.innerHTML = h; return t.firstElementChild; };
+const MINUS = '\u2212';
+
+// ---------- exact number parsing (BigInt rationals) ----------
+function parseDec(s){
+  if(!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  const neg = s[0] === '-'; if(neg) s = s.slice(1);
+  const [i, f=''] = s.split('.');
+  let n = BigInt((i||'0') + f), d = 10n ** BigInt(f.length);
+  return {n: neg ? -n : n, d};
+}
+function parseNum(s){
+  s = (s||'').replace(/\u2212/g,'-').replace(/\s+/g,'');
+  if(!s) return null;
+  const parts = s.split('/');
+  if(parts.length > 2) return null;
+  const a = parseDec(parts[0]); if(!a) return null;
+  if(parts.length === 1) return a;
+  const b = parseDec(parts[1]); if(!b || b.n === 0n) return null;
+  return {n: a.n * b.d, d: a.d * b.n};
+}
+function eq(x, y){ return x.n * y.d === y.n * x.d; }
+function negate(x){ return {n: -x.n, d: x.d}; }
+function checkAnswer(typed, ans){
+  const t = parseNum(typed), a = parseNum(ans);
+  return !!(t && a && eq(t, a));
+}
+
+// ---------- state ----------
+let S = null;
+const shuffle = (a) => { a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+function newGame(onlyIdx){
+  const list = (onlyIdx || ALL.map((_, i) => i)).map(i => {
+    const q = ALL[i];
+    let opts = null, correct = null;
+    if(q.kind === 'mc'){
+      const order = q.fixed ? q.opts.map((_, k) => k) : shuffle(q.opts.map((_, k) => k));
+      opts = order.map(k => q.opts[k]); correct = order.indexOf(q.correct);
+    }
+    return {i, q, opts, correct};
+  });
+  S = {list, pos: 0, score: 0, streak: 0, best: 0, res: [], typed: '', done: false, partial: !!onlyIdx, introShown: {}};
+  nextScreen();
+}
+
+function nextScreen(){
+  if(S.pos >= S.list.length) return showResults();
+  const cur = S.list[S.pos];
+  if(!S.partial && !S.introShown[cur.q.lesson]){ S.introShown[cur.q.lesson] = true; return showIntro(cur.q.lesson); }
+  showQ();
+}
+
+// ---------- screens ----------
+function showStart(){
+  app.innerHTML = '';
+  app.append($(`<div>
+    <div class="hero">🧮🚀</div>
+    <div class="title">Math Quest<br>5.3 – 5.5</div>
+    <p class="sub">Quiz-day training! ${ALL.length} questions, 3 levels.<br>Tap an answer and I'll tell you right away.</p>
+    <div class="card">
+      ${L.map(l => `<div class="lvl" style="border-left:8px solid ${l.color}"><span class="e">${l.emoji}</span><div><b>Level ${l.id}: ${l.name}</b><small>${ALL.filter(q=>q.lesson===L.indexOf(l)).length} questions</small></div></div>`).join('')}
+    </div>
+    <div class="stack"><button class="big" id="go">Let's go! 🎮</button></div>
+    <div class="foot">Works offline once loaded • No sign-in • Nothing is saved or sent anywhere</div>
+  </div>`));
+  document.getElementById('go').onclick = () => newGame();
+}
+
+function showIntro(li){
+  const l = L[li];
+  app.innerHTML = '';
+  app.append($(`<div>
+    <div class="hero">${l.emoji}</div>
+    <div class="title" style="color:${l.color};-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(0,0,0,.3)">Level ${l.id}</div>
+    <p class="sub"><b>${l.name}</b></p>
+    <div class="card"><b>💡 Remember:</b><div class="tipbox">${l.tip}</div></div>
+    <div class="stack"><button class="big" id="go" style="background:linear-gradient(180deg,#ffd43b,#ff9f1c)">Start Level ${l.id} ▶</button></div>
+  </div>`));
+  document.getElementById('go').onclick = showQ;
+}
+
+function topbar(){
+  const c = S.list[S.pos], l = L[c.q.lesson];
+  return `<div class="top"><span class="chip" style="background:${l.color}">${l.emoji} ${l.id}</span>
+    <span>Question ${S.pos+1} / ${S.list.length}</span><span class="spacer"></span>
+    <span class="streak">${S.streak >= 2 ? '🔥 ' + S.streak : '⭐ ' + S.score}</span></div>
+    <div class="bar"><div style="width:${(S.pos/S.list.length)*100}%"></div></div>`;
+}
+
+function showQ(){
+  const c = S.list[S.pos]; S.done = false; S.typed = '';
+  app.innerHTML = '';
+  const root = $(`<div>${topbar()}<div class="card"><div class="q">${c.q.q}</div>
+    <div id="ans"></div></div><div id="fb"></div></div>`);
+  app.append(root);
+  const ans = root.querySelector('#ans');
+  if(c.q.kind === 'mc'){
+    const box = $('<div class="opts"></div>');
+    c.opts.forEach((o, k) => {
+      const b = $(`<button class="opt"><span class="l">${'ABCD'[k]}</span><span>${o}</span></button>`);
+      b.onclick = () => answerMC(k, box);
+      box.append(b);
+    });
+    ans.append(box);
+  } else {
+    ans.innerHTML = `<div class="disp ph" id="disp">Tap the numbers</div><div class="pad" id="pad"></div>`;
+    const pad = ans.querySelector('#pad');
+    const keys = ['7','8','9','⌫','4','5','6',MINUS,'1','2','3','/','0','.','GO'];
+    keys.forEach(k => {
+      let b;
+      if(k === 'GO'){ b = $(`<button class="k go">Check ✔</button>`); b.onclick = submitNum; }
+      else {
+        b = $(`<button class="k ${!/\d/.test(k) ? 'fn' : ''}">${k}</button>`);
+        b.onclick = () => key(k);
+      }
+      pad.append(b);
+    });
+  }
+}
+
+function key(k){
+  if(S.done) return;
+  let t = S.typed;
+  if(k === '⌫') t = t.slice(0, -1);
+  else if(k === MINUS) t = t.startsWith('-') ? t.slice(1) : '-' + t;
+  else if(k === '.'){ const seg = t.split('/').pop(); if(seg.includes('.')) return; t += '.'; }
+  else if(k === '/'){ if(t.includes('/') || !/\d/.test(t)) return; t += '/'; }
+  else { if(t.length >= 14) return; t += k; }
+  S.typed = t;
+  const d = document.getElementById('disp');
+  if(t){ d.classList.remove('ph'); d.textContent = t.replace(/-/g, MINUS); }
+  else { d.classList.add('ph'); d.textContent = 'Tap the numbers'; }
+}
+
+function numToText(s){ // show an answer like -3/2 nicely
+  return s.replace(/-/g, MINUS);
+}
+
+function submitNum(){
+  if(S.done) return;
+  const c = S.list[S.pos];
+  if(!parseNum(S.typed)){ const d = document.getElementById('disp'); d.classList.add('shake'); setTimeout(()=>d.classList.remove('shake'),300); return; }
+  const ok = checkAnswer(S.typed, c.q.ans);
+  let extra = '';
+  if(!ok){
+    const t = parseNum(S.typed), a = parseNum(c.q.ans);
+    if(eq(t, negate(a))) extra = `<br><b>So close!</b> The number is right, but check the sign (${MINUS} or +).`;
+  }
+  finish(ok, extra, numToText(c.q.ans));
+}
+
+function answerMC(k, box){
+  if(S.done) return;
+  const c = S.list[S.pos], ok = k === c.correct;
+  [...box.children].forEach((b, j) => { b.disabled = true; if(j === c.correct) b.classList.add('ok'); else if(j === k) b.classList.add('bad'); });
+  finish(ok, '', null);
+}
+
+const CHEERS = ['Nailed it!','Boom! 💥','Correct!','You got it!','Awesome!','Math master!','Yes! 🎉','Smooth!'];
+function finish(ok, extra, shownAns){
+  S.done = true;
+  const c = S.list[S.pos], l = L[c.q.lesson];
+  if(ok){ S.score++; S.streak++; S.best = Math.max(S.best, S.streak); } else S.streak = 0;
+  S.res.push({i: c.i, lesson: c.q.lesson, ok});
+  const pad = document.getElementById('pad'); if(pad) pad.querySelectorAll('button').forEach(b => b.disabled = true);
+  const disp = document.getElementById('disp'); if(disp) disp.style.background = ok ? '#b9f6ca' : '#ffc9c9';
+  const last = S.pos + 1 >= S.list.length;
+  const fb = document.getElementById('fb');
+  fb.innerHTML = '';
+  fb.append($(`<div class="fb ${ok ? 'ok' : 'bad'}">
+    <h3>${ok ? CHEERS[(S.pos + S.score) % CHEERS.length] : 'Not quite — you can do it! 💪'}</h3>
+    ${shownAns && !ok ? `<div>Answer: <b>${shownAns}</b></div>` : ''}${extra}
+    <div style="margin-top:4px">${c.q.why}</div>
+    ${ok ? '' : `<div class="tip">💡 <b>Remember:</b> ${l.tip}</div>`}</div>`));
+  const nb = $(`<button class="big ${ok ? 'green' : 'purple'}" style="margin-top:14px">${last ? 'See my score 🏆' : 'Next ▶'}</button>`);
+  nb.onclick = () => { S.pos++; nextScreen(); };
+  fb.append(nb);
+  topUpdate();
+  setTimeout(() => nb.scrollIntoView({behavior: 'smooth', block: 'end'}), 60);
+  if(ok && S.streak >= 3 && S.streak % 3 === 0) confetti(12);
+}
+function topUpdate(){ const s = document.querySelector('.streak'); if(s) s.textContent = S.streak >= 2 ? '🔥 ' + S.streak : '⭐ ' + S.score; }
+
+function rankFor(sc, n){
+  const p = sc / n;
+  if(p >= .96) return ['🏆','Math Legend','Perfect-level brain power!'];
+  if(p >= .83) return ['🦸','Super Solver','You are ready for the quiz!'];
+  if(p >= .67) return ['⚔️','Number Knight','Strong! Review the 💡 tips and you will crush it.'];
+  if(p >= .42) return ['🧭','Rising Explorer','Good start — try again to level up!'];
+  return ['🌱','Math Rookie','Every pro starts here. Read the tips and try again!'];
+}
+
+function showResults(){
+  const n = S.list.length, sc = S.score, [em, name, msg] = rankFor(sc, n);
+  const missed = S.res.filter(r => !r.ok).map(r => r.i);
+  const per = L.map((l, li) => { const r = S.res.filter(x => x.lesson === li); return {l, li, ok: r.filter(x => x.ok).length, t: r.length}; }).filter(p => p.t > 0);
+  const weak = per.filter(p => p.ok / p.t < .8);
+  app.innerHTML = '';
+  app.append($(`<div>
+    <div class="hero">${em}</div>
+    <div class="rank">${name}</div>
+    <div class="score">${sc}<span style="font-size:1.6rem;opacity:.8"> / ${n}</span></div>
+    <p class="sub">${msg}${S.best >= 3 ? `<br>🔥 Best streak: ${S.best} in a row` : ''}</p>
+    <div class="card">
+      ${per.map(p => `<div class="row"><span class="nm">${p.l.emoji} ${p.l.id}</span><div class="bar"><div style="width:${p.ok/p.t*100}%;background:${p.l.color}"></div></div><span class="n">${p.ok}/${p.t}</span></div>`).join('')}
+      ${weak.length ? weak.map(p => `<div class="tipbox"><b>💡 ${p.l.id}:</b> ${p.l.tip}</div>`).join('') : '<div class="tipbox">🎉 Every level is looking strong. Get a good night\'s sleep — you\'ve got this!</div>'}
+    </div>
+    <div class="stack">
+      <button class="big" id="again">🔄 Try again</button>
+      ${missed.length ? `<button class="big purple" id="miss">🎯 Redo the ${missed.length} I missed</button>` : ''}
+    </div>
+  </div>`));
+  document.getElementById('again').onclick = () => newGame();
+  const m = document.getElementById('miss'); if(m) m.onclick = () => newGame(missed);
+  window.scrollTo(0, 0);
+  if(sc / n >= .8) confetti(36);
+}
+
+function confetti(k){
+  const e = ['🎉','⭐','✨','🎊','🔥','💎','🚀'];
+  for(let i = 0; i < k; i++){
+    const s = document.createElement('div'); s.className = 'conf'; s.textContent = e[i % e.length];
+    s.style.left = Math.random() * 95 + 'vw'; s.style.animationDuration = (1.8 + Math.random() * 2) + 's'; s.style.animationDelay = Math.random() * .6 + 's';
+    document.body.append(s); setTimeout(() => s.remove(), 4800);
+  }
+}
+
+// optional offline cache (only works when served over https; page also works offline if left open)
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+window.__quiz = {checkAnswer, parseNum, ALL};
+showStart();
+</script>
+</body>
+</html>
